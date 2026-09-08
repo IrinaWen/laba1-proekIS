@@ -7,8 +7,12 @@ public class Main {
         Client client2 = new Client(
                 "145;Stanley;Military;Somewhere;+79530750812"
         );
-        System.out.println(client.getName());
-        System.out.println(client2.getName());
+
+        System.out.println(client);
+        System.out.println(client.toShortString());
+
+        System.out.println("Сравнениния");
+        System.out.println(client.equals(client2));
     }
 
 }

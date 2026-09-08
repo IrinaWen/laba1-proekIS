@@ -115,4 +115,39 @@ public class Client {
         check(validatePhone(phone), "Некорректный телефон");
         this.phone = phone;
     }
+
+    // вывод на экран.
+    // краткая версия:
+
+    public String toShortString (){
+        return "Client №" + clientId + " : " + name;
+    }
+
+    // полная версия
+    @Override
+    public String toString () {
+        return "Client{" +
+                "clientId=" + clientId +
+                ", name='" + name + '\'' +
+                ", activityType='" + activityType + '\'' +
+                ", address='" + address + '\'' +
+                ", phone='" + phone + '\'' +
+                '}';
+    }
+
+    @Override
+    public boolean equals (Object obj){
+        if (this == obj)
+            return true;
+
+        if (!(obj instanceof Client)) {
+            return false;
+        }
+        Client other = (Client) obj;
+        return clientId == other.clientId &&
+                name.equals(other.name) &&
+                activityType.equals(other.activityType) &&
+                address.equals(other.address) &&
+                phone.equals(other.phone);
+    }
 }
