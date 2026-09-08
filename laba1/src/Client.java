@@ -24,6 +24,19 @@ public class Client {
         this.phone = phone;
     }
 
+    // перегруженный клиент: пункт 6
+    public Client (String data){
+        String[]parts = data.split(";");
+        if (parts.length!=5){
+            throw new IllegalArgumentException("Некорректный формат данных клиента");
+        }
+        setClientId(Integer.parseInt(parts[0]));
+        setName(parts[1]);
+        setActivityType(parts[2]);
+        setAddress(parts[3]);
+        setPhone(parts[4]);
+    }
+
     // ВАЛИДАЦИЯ
 
     public static boolean validateClientId(int clientId) {
