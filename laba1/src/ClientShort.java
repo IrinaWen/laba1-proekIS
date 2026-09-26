@@ -1,36 +1,71 @@
+
 public class ClientShort {
-    private int clientId;
-    private String name;
-    private String phone;
+
+    protected int clientId;
+    protected String name;
+    protected String phone;
 
     public ClientShort(String phone, String name, int clientId) {
-        this.phone = phone;
-        this.name = name;
-        this.clientId = clientId;
+        setPhone(phone);
+        setName(name);
+        setClientId(clientId);
     }
 
-    public String getPhone() {
-        return phone;
+    // ВАЛИДАЦИЯ
+
+    public static boolean validateClientId(int clientId) {
+        return clientId > 0;
     }
 
-    public void setPhone(String phone) {
-        this.phone = phone;
+    public static boolean validateName(String name) {
+        return name != null && !name.trim().isEmpty();
+    }
+
+    public static boolean validatePhone(String phone) {
+        return phone != null && phone.matches("\\+?[0-9\\- ]{7,20}");
+    }
+
+    private static void check(boolean condition, String message) {
+        if (!condition) {
+            throw new IllegalArgumentException(message);
+        }
+    }
+
+    // ГЕТТЕРЫ
+
+    public int getClientId() {
+        return clientId;
     }
 
     public String getName() {
         return name;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public String getPhone() {
+        return phone;
     }
 
-    public int getClientId() {
-        return clientId;
-    }
+    // СЕТТЕРЫ
 
     public void setClientId(int clientId) {
+        check(validateClientId(clientId), "Некорректный ID клиента");
         this.clientId = clientId;
     }
 
+    public void setName(String name) {
+        check(validateName(name), "Некорректное название");
+        this.name = name;
+    }
+
+    public void setPhone(String phone) {
+        check(validatePhone(phone), "Некорректный телефон");
+        this.phone = phone;
+    }
+
+    // КРАТКАЯ ВЕРСИЯ
+
+    @Override
+    public String toString() {
+        return "Client №" + clientId + " : " + name;
+    }
 }

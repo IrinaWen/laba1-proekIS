@@ -1,51 +1,42 @@
-public class Client {
 
-    private int clientId;
-    private String name;
+public class Client extends ClientShort {
+
     private String activityType;
     private String address;
-    private String phone;
 
-    //  конструктор
+    // КОНСТРУКТОР
 
     public Client(int clientId, String name, String activityType,
                   String address, String phone) {
 
-        check(validateClientId(clientId), "Некорректный ID клиента");
-        check(validateName(name), "Некорректное название");
-        check(validateActivityType(activityType), "Некорректный вид деятельности");
-        check(validateAddress(address), "Некорректный адрес");
-        check(validatePhone(phone), "Некорректный телефон");
+        super(phone, name, clientId);
 
-        this.clientId = clientId;
-        this.name = name;
-        this.activityType = activityType;
-        this.address = address;
-        this.phone = phone;
+        setActivityType(activityType);
+        setAddress(address);
     }
 
-    // перегруженный клиент: пункт 6
-    public Client (String data){
-        String[]parts = data.split(";");
-        if (parts.length!=5){
-            throw new IllegalArgumentException("Некорректный формат данных клиента");
+    // перегруженный конструктор: пункт 6
+
+    public Client(String data) {
+        super(
+                data.split(";")[4],
+                data.split(";")[1],
+                Integer.parseInt(data.split(";")[0])
+        );
+
+        String[] parts = data.split(";");
+
+        if (parts.length != 5) {
+            throw new IllegalArgumentException(
+                    "Некорректный формат данных клиента"
+            );
         }
-        setClientId(Integer.parseInt(parts[0]));
-        setName(parts[1]);
+
         setActivityType(parts[2]);
         setAddress(parts[3]);
-        setPhone(parts[4]);
     }
 
     // ВАЛИДАЦИЯ
-
-    public static boolean validateClientId(int clientId) {
-        return clientId > 0;
-    }
-
-    public static boolean validateName(String name) {
-        return name != null && !name.trim().isEmpty();
-    }
 
     public static boolean validateActivityType(String activityType) {
         return activityType != null && !activityType.trim().isEmpty();
@@ -55,27 +46,27 @@ public class Client {
         return address != null && !address.trim().isEmpty();
     }
 
-    public static boolean validatePhone(String phone) {
-        return phone != null && phone.matches("\\+?[0-9\\- ]{7,20}");
+    // СЕТТЕРЫ
+
+    public void setActivityType(String activityType) {
+        if (!validateActivityType(activityType)) {
+            throw new IllegalArgumentException(
+                    "Некорректный вид деятельности"
+            );
+        }
+        this.activityType = activityType;
     }
 
-    // для всех проверка
-
-    private static void check(boolean condition, String message) {
-        if (!condition) {
-            throw new IllegalArgumentException(message);
+    public void setAddress(String address) {
+        if (!validateAddress(address)) {
+            throw new IllegalArgumentException(
+                    "Некорректный адрес"
+            );
         }
+        this.address = address;
     }
 
     // ГЕТТЕРЫ
-
-    public int getClientId() {
-        return clientId;
-    }
-
-    public String getName() {
-        return name;
-    }
 
     public String getActivityType() {
         return activityType;
@@ -85,47 +76,16 @@ public class Client {
         return address;
     }
 
-    public String getPhone() {
-        return phone;
-    }
+    // КРАТКАЯ ВЕРСИЯ
 
-    // СЕТТЕРЫ
-
-    public void setClientId(int clientId) {
-        check(validateClientId(clientId), "Некорректный ID клиента");
-        this.clientId = clientId;
-    }
-
-    public void setName(String name) {
-        check(validateName(name), "Некорректное название");
-        this.name = name;
-    }
-
-    public void setActivityType(String activityType) {
-        check(validateActivityType(activityType), "Некорректный вид деятельности");
-        this.activityType = activityType;
-    }
-
-    public void setAddress(String address) {
-        check(validateAddress(address), "Некорректный адрес");
-        this.address = address;
-    }
-
-    public void setPhone(String phone) {
-        check(validatePhone(phone), "Некорректный телефон");
-        this.phone = phone;
-    }
-
-    // вывод на экран.
-    // краткая версия:
-
-    public String toShortString (){
+    public String toShortString() {
         return "Client №" + clientId + " : " + name;
     }
 
-    // полная версия
+    // ПОЛНАЯ ВЕРСИЯ
+
     @Override
-    public String toString () {
+    public String toString() {
         return "Client{" +
                 "clientId=" + clientId +
                 ", name='" + name + '\'' +
@@ -135,15 +95,20 @@ public class Client {
                 '}';
     }
 
+    // СРАВНЕНИЕ
+
     @Override
-    public boolean equals (Object obj){
+    public boolean equals(Object obj) {
+
         if (this == obj)
             return true;
 
         if (!(obj instanceof Client)) {
             return false;
         }
+
         Client other = (Client) obj;
+
         return clientId == other.clientId &&
                 name.equals(other.name) &&
                 activityType.equals(other.activityType) &&
@@ -151,3 +116,4 @@ public class Client {
                 phone.equals(other.phone);
     }
 }
+
